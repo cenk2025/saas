@@ -72,7 +72,7 @@
         "popular": "Populärast",
         "ecosystemEyebrow": "VOON IQ",
         "ecosystemTitle": "En del av VOON IQ-familjen",
-        "ecosystemText": "Voon Business är företagstjänsten från VOON IQ, ett AI-startup från Jyväskylä. Våra andra tjänster täcker marknadsföring, kompetens och karriärer.",
+        "ecosystemText": "Voon Business är en mjukvaruprodukt för små och medelstora företag från VOON IQ, ett AI-startup från Jyväskylä. Våra andra produkter synliggör kompetens i jobbsökande och karriärer.",
         "faqTitle": "Vanliga frågor",
         "faq1q": "Behöver jag tekniska kunskaper?",
         "faq1a": "Nej. Varje verktyg är ett kort formulär och rådgivaren fungerar som en chatt. Kan du skriva ett e-postmeddelande kan du använda Voon Business.",
@@ -86,7 +86,7 @@
         "ctaText": "Gratis att börja. Inget kreditkort behövs."
     },
     "Ecosystem": {
-        "voon": "AI-kartläggning, rådgivning och automatisering för företag",
+        "voon": "VOON IQ – en plattform för kompetensidentifiering",
         "ads": "Marknadsföring och design",
         "tyo": "SkillPath – från kompetens till jobb och utbildning",
         "worklife": "Talent Factory – karriärtjänst för internationella talanger"
@@ -126,9 +126,9 @@
             "name": "Enterprise & Public",
             "description": "För storföretag, kommuner och sysselsättningsområden.",
             "features": [
-                "Skräddarsydda verktyg och integrationer",
+                "Allt i Business",
                 "Obegränsat antal användare",
-                "Utbildning och införande",
+                "Stöd vid införande",
                 "Avtalsfakturering"
             ]
         },
@@ -677,7 +677,7 @@
     },
     "contact": {
         "title": "Låt oss prata",
-        "subtitle": "Frågor, en demo eller en skräddarsydd lösning för ert företag? Vi svarar inom en arbetsdag.",
+        "subtitle": "Frågor eller vill ni ha en demo? Vi svarar inom en arbetsdag.",
         "name": "Namn",
         "namePlaceholder": "Ditt namn",
         "email": "E-post",
@@ -688,9 +688,7 @@
         "needOptions": {
             "demo": "Demo av tjänsten",
             "tools": "Använda AI-verktygen",
-            "custom": "Skräddarsydd AI-lösning eller integration",
             "enterprise": "Storföretag och offentlig sektor",
-            "training": "AI-utbildning för vårt team",
             "other": "Något annat"
         },
         "message": "Meddelande",
