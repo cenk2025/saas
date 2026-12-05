@@ -188,7 +188,7 @@ export default async function DashboardPage() {
             {/* Ecosystem */}
             <section>
                 <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">{t("ecosystemTitle")}</h2>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid gap-3 sm:grid-cols-3">
                     {ECOSYSTEM.map((service) => (
                         <a key={service.key} href={service.url} className="card p-4 text-sm transition hover:border-primary/40">
                             <span className="font-semibold">{new URL(service.url).host}</span>

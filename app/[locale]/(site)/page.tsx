@@ -267,7 +267,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="section bg-alt">
         <div className="container-wide">
           <SectionHeader eyebrow={t('ecosystemEyebrow')} title={t('ecosystemTitle')} subtitle={t('ecosystemText')} />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-5 sm:grid-cols-3">
             {ECOSYSTEM.map((service, i) => (
               <Reveal key={service.key} delay={i * 80}>
                 <a href={service.url} className="card group flex h-full flex-col p-7 transition duration-300 hover:-translate-y-1">

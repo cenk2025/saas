@@ -72,7 +72,7 @@
         "popular": "Most popular",
         "ecosystemEyebrow": "VOON IQ",
         "ecosystemTitle": "Part of the VOON IQ family",
-        "ecosystemText": "Voon Business is the business tool of VOON IQ, an AI startup from Jyväskylä. Our other services cover marketing, skills and careers.",
+        "ecosystemText": "Voon Business is a software product for SMEs from VOON IQ, an AI startup from Jyväskylä. Our other products make skills visible in job seeking and careers.",
         "faqTitle": "Frequently asked questions",
         "faq1q": "Do I need technical skills?",
         "faq1a": "No. Each tool is a short form, and the advisor works like a chat. If you can write an email, you can use Voon Business.",
@@ -86,7 +86,7 @@
         "ctaText": "Free to start. No credit card needed."
     },
     "Ecosystem": {
-        "voon": "AI consulting, mapping and automation for companies",
+        "voon": "VOON IQ – a platform for skills recognition",
         "ads": "Marketing and design",
         "tyo": "SkillPath – skills to jobs and training",
         "worklife": "Talent Factory – careers for international talent"
@@ -126,9 +126,9 @@
             "name": "Enterprise & Public",
             "description": "For large companies, municipalities and employment areas.",
             "features": [
-                "Custom tools & integrations",
+                "Everything in Business",
                 "Unlimited users",
-                "Training & onboarding",
+                "Onboarding support",
                 "Contract billing"
             ]
         },
@@ -677,7 +677,7 @@
     },
     "contact": {
         "title": "Let's talk",
-        "subtitle": "Questions, a demo or a custom solution for your company? We reply within one business day.",
+        "subtitle": "Questions, or would you like a demo? We reply within one business day.",
         "name": "Name",
         "namePlaceholder": "Your name",
         "email": "Email",
@@ -688,9 +688,7 @@
         "needOptions": {
             "demo": "Demo of the service",
             "tools": "Using the AI tools",
-            "custom": "Custom AI solution or integration",
             "enterprise": "Enterprise & public sector",
-            "training": "AI training for our team",
             "other": "Something else"
         },
         "message": "Message",

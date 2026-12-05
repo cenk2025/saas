@@ -72,7 +72,7 @@
         "popular": "Suosituin",
         "ecosystemEyebrow": "VOON IQ",
         "ecosystemTitle": "Osa VOON IQ -perhettä",
-        "ecosystemText": "Voon Business on jyväskyläläisen tekoälystartup VOON IQ:n yrityspalvelu. Muut palvelumme kattavat markkinoinnin, osaamisen ja urapolut.",
+        "ecosystemText": "Voon Business on jyväskyläläisen tekoälystartup VOON IQ:n ohjelmistotuote pk-yrityksille. Muut tuotteemme tekevät osaamisen näkyväksi työnhaussa ja urapoluilla.",
         "faqTitle": "Usein kysytyt kysymykset",
         "faq1q": "Tarvitsenko teknistä osaamista?",
         "faq1a": "Et. Jokainen työkalu on lyhyt lomake, ja neuvoja toimii kuin chat. Jos osaat kirjoittaa sähköpostin, osaat käyttää Voon Businessia.",
@@ -86,7 +86,7 @@
         "ctaText": "Maksuton aloitus. Ei luottokorttia."
     },
     "Ecosystem": {
-        "voon": "Tekoälykartoitukset, konsultointi ja automaatio yrityksille",
+        "voon": "VOON IQ – alusta osaamisen tunnistamiseen",
         "ads": "Markkinointi ja suunnittelu",
         "tyo": "SkillPath – osaamisesta työhön ja koulutukseen",
         "worklife": "Talent Factory – urapalvelu kansainvälisille osaajille"
@@ -126,9 +126,9 @@
             "name": "Enterprise & Public",
             "description": "Suuryrityksille, kunnille ja työllisyysalueille.",
             "features": [
-                "Räätälöidyt työkalut ja integraatiot",
+                "Kaikki Business-tason ominaisuudet",
                 "Rajaton käyttäjämäärä",
-                "Koulutus ja käyttöönotto",
+                "Käyttöönoton tuki",
                 "Sopimuslaskutus"
             ]
         },
@@ -677,7 +677,7 @@
     },
     "contact": {
         "title": "Jutellaan",
-        "subtitle": "Kysyttävää, demo tai räätälöity ratkaisu yrityksellesi? Vastaamme yhden arkipäivän kuluessa.",
+        "subtitle": "Kysyttävää tai haluatko esittelyn? Vastaamme yhden arkipäivän kuluessa.",
         "name": "Nimi",
         "namePlaceholder": "Nimesi",
         "email": "Sähköposti",
@@ -688,9 +688,7 @@
         "needOptions": {
             "demo": "Palvelun esittely",
             "tools": "Tekoälytyökalujen käyttö",
-            "custom": "Räätälöity tekoälyratkaisu tai integraatio",
             "enterprise": "Suuryritykset ja julkinen sektori",
-            "training": "Tekoälykoulutus tiimillemme",
             "other": "Jokin muu"
         },
         "message": "Viesti",
