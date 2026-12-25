@@ -15,8 +15,8 @@ export default async function CompanyPage() {
     const { data: rows } = await supabase.from("users").select("id, name, email, role").eq("company_id", company.id).order("created_at")
     // An invited colleague who hasn't signed in yet is shown as pending
     const members: TeamMember[] = await Promise.all((rows ?? []).map(async (row) => {
-        const { data } = await supabase.auth.admin.getUserById(row.id)
-        return { ...row, pending: !data.user?.last_sign_in_at }
+        const { data } = await supabase.auth.admin.getUserById(row.id).catch(() => ({ data: { user: null } }))
+        return { ...row, pending: data.user ? !data.user.last_sign_in_at : false }
     }))
 
     return (

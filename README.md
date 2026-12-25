@@ -14,6 +14,9 @@ companies a secure AI co-worker in Finnish, Swedish and English.
   three recommendations and a PDF report.
 - **Company profile** (`/company`): context that every AI request uses.
 - **Library** (`/library`): AI documents saved by the team.
+- **Team** (`/company`): company admins and managers invite colleagues by email (sent through Resend); seats depend on the plan.
+- **Plans and limits**: free tier has monthly limits (20 tool runs, 30 advisor messages, 5 health checks); a platform admin can give a pilot company a plan by hand in `/admin`.
+- **Legal pages** (`/privacy`, `/terms`): text lives in `content/legal/<doc>.<locale>.md`.
 - **Platform admin** (`/admin`, only for `PLATFORM_ADMIN_EMAILS`, default cenk.yakinlar@hotmail.com and info@voon.fi): all companies with contacts, usage and last activity, CSV export and email to selected companies via Resend.
 - Languages: `fi` (default), `sv`, `en` via next-intl (`messages/*.json`).
 
@@ -29,6 +32,7 @@ and its labels in the three message files.
    slow and for trial use only). Without either, the app runs in demo mode with placeholder answers.
 3. Database: new Supabase project → run `supabase/setup.sql` in the SQL Editor.
    (Existing database from the old `schema.sql` → run `supabase/business_workspace.sql` instead.)
+   Databases set up before December 2026 also need `supabase/ai_usage_and_plans.sql`.
 4. `npm run dev`
 
 ## Tech stack

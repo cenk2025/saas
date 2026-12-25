@@ -55,7 +55,7 @@ const latest = (...dates: (string | null | undefined)[]) =>
 export async function loadCompanies(): Promise<AdminCompany[]> {
     const supabase = supabaseAdmin()
     const [companies, users, reports, documents, authUsers] = await Promise.all([
-        supabase.from("companies").select("id, name, country, profile, created_at, plan_override, stripe_price_id, stripe_current_period_end").order("created_at", { ascending: false }),
+        supabase.from("companies").select("*").order("created_at", { ascending: false }),
         supabase.from("users").select("id, email, name, role, company_id, created_at"),
         supabase.from("diagnostic_reports").select("company_id, score, created_at").order("created_at", { ascending: true }),
         supabase.from("ai_documents").select("company_id, created_at"),
