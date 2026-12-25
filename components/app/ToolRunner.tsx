@@ -46,6 +46,11 @@ export function ToolRunner({ tool }: { tool: ToolDefinition }) {
                 body: JSON.stringify({ values, locale }),
                 signal: controller.signal,
             })
+            if (res.status === 429) {
+                const data = await res.json().catch(() => null)
+                setError(tw("limitReached", { limit: data?.limit ?? 20 }))
+                return
+            }
             if (!res.ok) throw new Error(`HTTP ${res.status}`)
             await readTextStream(res, setOutput)
         } catch (err) {

@@ -1,5 +1,7 @@
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/lib/auth"
+import type { PlanId } from "@/config/subscriptions"
+import { planOf } from "@/lib/usage"
 import { supabaseAdmin } from "@/lib/workspace"
 
 // Platform admins see every company. This is separate from the per-company ADMIN
@@ -37,6 +39,8 @@ export interface AdminCompany {
     country: string | null
     profile: Record<string, string>
     createdAt: string
+    plan: PlanId
+    planOverride: string | null
     users: AdminUser[]
     reports: number
     latestScore: number | null
@@ -51,7 +55,7 @@ const latest = (...dates: (string | null | undefined)[]) =>
 export async function loadCompanies(): Promise<AdminCompany[]> {
     const supabase = supabaseAdmin()
     const [companies, users, reports, documents, authUsers] = await Promise.all([
-        supabase.from("companies").select("id, name, country, profile, created_at").order("created_at", { ascending: false }),
+        supabase.from("companies").select("id, name, country, profile, created_at, plan_override, stripe_price_id, stripe_current_period_end").order("created_at", { ascending: false }),
         supabase.from("users").select("id, email, name, role, company_id, created_at"),
         supabase.from("diagnostic_reports").select("company_id, score, created_at").order("created_at", { ascending: true }),
         supabase.from("ai_documents").select("company_id, created_at"),
@@ -85,6 +89,8 @@ export async function loadCompanies(): Promise<AdminCompany[]> {
             country: company.country,
             profile: company.profile ?? {},
             createdAt: company.created_at,
+            plan: planOf(company),
+            planOverride: company.plan_override ?? null,
             users: companyUsers,
             reports: companyReports.length,
             latestScore: companyReports.at(-1)?.score ?? null,

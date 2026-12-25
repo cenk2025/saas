@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { ANALYSIS_SYSTEM_PROMPT } from "@/lib/ai/prompt"
 import { completeJson, getAI, languageName } from "@/lib/ai/client"
 import { QUESTIONS } from "@/lib/diagnostic"
+import { consumeQuota } from "@/lib/usage"
 import { companyContext, getWorkspace, supabaseAdmin } from "@/lib/workspace"
 import { routing } from "@/src/i18n/navigation"
 import en from "@/messages/en.json"
@@ -81,6 +82,11 @@ export async function POST(req: Request) {
 
         let analysisResult: AnalysisResult
         const ai = getAI()
+
+        if (ai && workspace?.company) {
+            const limited = await consumeQuota(workspace.user, workspace.company, "analysis")
+            if (limited) return limited
+        }
 
         if (ai) {
             analysisResult = (await completeJson(ai, [

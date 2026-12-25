@@ -7,7 +7,9 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
 export async function POST(req: NextRequest) {
     try {
         const body = await req.json()
-        const { companyName, fullName, email, password, country, phone } = body
+        const { companyName, fullName, password, country, phone } = body
+        // Supabase Auth stores emails in lower case; the users row must match it for sign-in to find the company
+        const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : ""
 
         // Validate required fields
         if (!companyName || !fullName || !email || !password || !country) {

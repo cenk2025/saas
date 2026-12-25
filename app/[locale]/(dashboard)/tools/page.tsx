@@ -3,14 +3,30 @@ import { ArrowRight } from "lucide-react"
 import { PageHeader } from "@/components/app/PageHeader"
 import { ToolIcon } from "@/components/ToolIcon"
 import { TOOL_CATEGORIES, TOOLS } from "@/lib/ai/tool-catalog"
+import { isPlatformAdmin } from "@/lib/admin"
+import { FREE_LIMITS, hasPaidPlan, monthlyUsage } from "@/lib/usage"
+import { getWorkspace } from "@/lib/workspace"
 import { Link } from "@/src/i18n/navigation"
 
 export default async function ToolsPage() {
     const t = await getTranslations("Tools")
+    const workspace = await getWorkspace()
+    // Free-tier counter; hidden for unlimited accounts and before usage tracking is set up
+    const used = workspace?.company && !isPlatformAdmin(workspace.user.email) && !hasPaidPlan(workspace.company)
+        ? await monthlyUsage(workspace.company.id, "tool")
+        : null
 
     return (
         <div>
-            <PageHeader title={t("title")} subtitle={t("subtitle")} />
+            <PageHeader
+                title={t("title")}
+                subtitle={t("subtitle")}
+                actions={used !== null && (
+                    <span className="rounded-full bg-muted px-3 py-1.5 text-sm text-muted-foreground">
+                        {t("usage", { used, limit: FREE_LIMITS.tool })}
+                    </span>
+                )}
+            />
             <div className="space-y-10">
                 {TOOL_CATEGORIES.map((category) => (
                     <section key={category}>

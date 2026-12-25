@@ -48,7 +48,13 @@ export default async function Footer() {
                 </div>
             </div>
             <div className="container-wide py-6 text-[14px] text-muted-foreground">
-                © {year} VOON IQ Oy. {t("Footer.rights")}
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <span>© {year} VOON IQ Oy. {t("Footer.rights")}</span>
+                    <span className="flex gap-5">
+                        <Link href="/privacy" className="hover:text-foreground">{t("Footer.privacy")}</Link>
+                        <Link href="/terms" className="hover:text-foreground">{t("Footer.terms")}</Link>
+                    </span>
+                </div>
             </div>
         </footer>
     )

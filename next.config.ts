@@ -17,6 +17,25 @@ const nextConfig = {
     // redirect, so Google kept "/" as the canonical URL and reported /fi as a duplicate without a
     // user-selected canonical. Config redirects run before the proxy, so this one wins. Visitors
     // who want Swedish or English switch language on the Finnish page.
+    // The legal pages read content/legal/*.md at request time, so ship those files with every function.
+    outputFileTracingIncludes: {
+        '/[locale]/privacy': ['./content/legal/*.md'],
+        '/[locale]/terms': ['./content/legal/*.md'],
+    },
+    // Baseline security headers. The CSP only covers framing, plugins, <base> and form targets, so it
+    // can't break scripts (Next's inline scripts, Cloudflare Turnstile's iframe inside our pages).
+    async headers() {
+        return [{
+            source: '/:path*',
+            headers: [
+                { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+                { key: 'X-Frame-Options', value: 'DENY' },
+                { key: 'X-Content-Type-Options', value: 'nosniff' },
+                { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+                { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+            ],
+        }];
+    },
     async redirects() {
         return [{ source: '/', destination: '/fi', permanent: true }];
     },

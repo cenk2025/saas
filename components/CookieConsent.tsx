@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useState, useSyncExternalStore } from 'react';
+import { Link } from '@/src/i18n/navigation';
 
 const STORAGE_KEY = 'cookie-consent';
 
@@ -33,7 +34,10 @@ export default function CookieConsent() {
 
     return (
         <div className="glass fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-2xl rounded-[24px] p-5 sm:flex sm:items-center sm:gap-5">
-            <p className="text-[15px] leading-snug text-[#3a3a3c]">{t('text')}</p>
+            <p className="text-[15px] leading-snug text-[#3a3a3c]">
+                {t('text')}{' '}
+                <Link href="/privacy" className="font-medium underline underline-offset-2">{t('more')}</Link>
+            </p>
             <button onClick={accept} className="btn-primary mt-3 w-full shrink-0 sm:mt-0 sm:w-auto">
                 {t('ok')}
             </button>

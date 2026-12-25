@@ -79,7 +79,7 @@
         "faq2q": "Mitä kieliä palvelu tukee?",
         "faq2a": "Koko palvelu ja kaikki tekoälyn tulokset ovat saatavilla suomeksi, ruotsiksi ja englanniksi.",
         "faq3q": "Käytetäänkö tietojamme tekoälymallien kouluttamiseen?",
-        "faq3a": "Ei. Käytämme tekoälypalvelua sen yritysrajapinnan kautta, jossa lähetettyjä tietoja ei oletuksena käytetä mallien koulutukseen.",
+        "faq3a": "Ei. Me emme käytä tietojasi tekoälymallien kouluttamiseen. Tekoälypyynnöt käsittelee ulkopuolinen tekoälypalvelu vastauksen tuottamista varten; käyttämämme palveluntarjoajat on lueteltu tietosuojaselosteessa.",
         "faq4q": "Voiko tekoäly tehdä virheitä?",
         "faq4a": "Voi. Siksi tulokset ovat luonnoksia, jotka tarkistat itse, ja oletukset on merkitty selvästi. Sopimus- ja rahoitustyökalut muistuttavat tarkistamaan yksityiskohdat.",
         "ctaTitle": "Anna tiimillesi tekoälykollega jo tänään",
@@ -97,8 +97,8 @@
             "description": "Kokeile työtilaa oman yrityksesi kanssa.",
             "features": [
                 "Liiketoiminnan kuntotesti",
-                "20 tekoälyajoa / kk",
-                "Tekoälyneuvoja",
+                "20 tekoälytyökalun ajoa / kk",
+                "Tekoälyneuvoja, 30 viestiä / kk",
                 "1 käyttäjä"
             ]
         },
@@ -147,11 +147,14 @@
         "ecosystem": "VOON IQ -palvelut",
         "contact": "Yhteystiedot",
         "location": "Jyväskylä",
-        "rights": "Kaikki oikeudet pidätetään."
+        "rights": "Kaikki oikeudet pidätetään.",
+        "privacy": "Tietosuojaseloste",
+        "terms": "Käyttöehdot"
     },
     "Cookies": {
         "text": "Käytämme vain evästeitä, jotka ovat välttämättömiä kirjautumiseen ja kielivalinnan muistamiseen. Ei seuranta- tai mainosevästeitä.",
-        "ok": "Selvä"
+        "ok": "Selvä",
+        "more": "Lue lisää"
     },
     "Auth": {
         "loginTitle": "Tervetuloa takaisin",
@@ -174,7 +177,7 @@
         "country": "Maa",
         "selectCountry": "Valitse maa",
         "confirmPassword": "Vahvista salasana",
-        "acceptTerms": "Hyväksyn käyttöehdot ja tietosuojaselosteen",
+        "acceptTerms": "Hyväksyn <terms>käyttöehdot</terms> ja <privacy>tietosuojaselosteen</privacy>",
         "createWorkspace": "Luo työtila",
         "haveAccount": "Onko sinulla jo tili?",
         "passwordMismatch": "Salasanat eivät täsmää.",
@@ -240,7 +243,8 @@
         "open": "Avaa",
         "privacyHint": "Älä liitä arkaluonteisia henkilötietoja (esim. terveystietoja tai henkilötunnuksia).",
         "aiDisclaimer": "Tekoäly voi tehdä virheitä. Tarkista tulos ennen käyttöä.",
-        "noCompany": "Käyttäjääsi ei ole vielä liitetty yritykseen. Ota yhteyttä pääkäyttäjään."
+        "noCompany": "Käyttäjääsi ei ole vielä liitetty yritykseen. Ota yhteyttä pääkäyttäjään.",
+        "limitReached": "Maksuttoman tason kuukausikiintiö ({limit}) on käytetty. Kiintiö uusiutuu kuun alussa."
     },
     "Tools": {
         "title": "Tekoälytyökalut",
@@ -454,7 +458,8 @@
                     "placeholder": "esim. CV:t, nimet, yhteystiedot"
                 }
             }
-        }
+        },
+        "usage": "Tässä kuussa käytetty {used} / {limit} työkaluajoa"
     },
     "Dashboard": {
         "greeting": "Hei, {name}",
@@ -750,6 +755,38 @@
         "emailPerson": "Sähköposti",
         "notProvided": "–",
         "score": "Viimeisin pistemäärä",
-        "noUsers": "Ei käyttäjiä."
+        "noUsers": "Ei käyttäjiä.",
+        "plan": "Paketti",
+        "planOverride": "Aseta paketti käsin (pilotit)",
+        "planDefault": "Ei asetettu (Stripe / Free)",
+        "planHint": "Käsin asetettu paketti poistaa maksuttoman tason rajat ja antaa paketin käyttäjämäärän.",
+        "planFailed": "Tallennus epäonnistui. Onko tietokannan päivitys ajettu?"
+    },
+    "Emails": {
+        "inviteSubject": "{inviter} kutsui sinut Voon Businessiin",
+        "inviteTitle": "Tervetuloa Voon Businessiin",
+        "inviteText": "{inviter} kutsui sinut yrityksen {company} tekoälytyötilaan. Valitse salasana alla olevasta painikkeesta, niin pääset aloittamaan. Linkki on voimassa rajoitetun ajan.",
+        "inviteButton": "Ota kutsu vastaan",
+        "resetSubject": "Salasanan vaihto – Voon Business",
+        "resetTitle": "Vaihda salasana",
+        "resetText": "Saimme pyynnön vaihtaa tilisi salasanan. Valitse uusi salasana alla olevasta painikkeesta. Linkki on voimassa rajoitetun ajan. Jos et pyytänyt vaihtoa, voit jättää tämän viestin huomiotta.",
+        "resetButton": "Valitse uusi salasana"
+    },
+    "Team": {
+        "title": "Tiimi",
+        "subtitle": "Kutsu kollegasi samaan työtilaan. He näkevät yrityksen profiilin, raportit ja kirjaston.",
+        "seats": "{count} / {seats} käyttäjää",
+        "you": "sinä",
+        "pending": "kutsu lähetetty",
+        "name": "Nimi",
+        "email": "Sähköposti",
+        "role": "Rooli",
+        "invite": "Kutsu",
+        "invited": "Kutsu lähetetty osoitteeseen {email}.",
+        "seatsReached": "Pakettisi sallii {seats} käyttäjää. Lisää käyttäjiä saat Business-paketilla – ota yhteyttä info@voon.fi.",
+        "exists": "Tällä sähköpostiosoitteella on jo tili.",
+        "failed": "Kutsun lähettäminen epäonnistui. Yritä uudelleen.",
+        "remove": "Poista tiimistä",
+        "removeConfirm": "Poistetaanko {name} tiimistä? Hänen tilinsä poistetaan."
     }
 }

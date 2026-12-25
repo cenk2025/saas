@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from "next-intl/server"
 import { ArrowLeft, Phone } from "lucide-react"
 import { EmailButton } from "@/components/admin/EmailButton"
+import { PlanSelect } from "@/components/admin/PlanSelect"
 import { loadCompanies, requirePlatformAdmin } from "@/lib/admin"
 import { Link } from "@/src/i18n/navigation"
 
@@ -11,6 +12,7 @@ export default async function AdminCompanyPage({ params }: { params: Promise<{ i
     const t = await getTranslations("Admin")
     const tc = await getTranslations("Company")
     const ta = await getTranslations("App")
+    const tp = await getTranslations("Plans")
     const format = await getFormatter()
 
     if (!(await requirePlatformAdmin())) {
@@ -68,6 +70,11 @@ export default async function AdminCompanyPage({ params }: { params: Promise<{ i
 
                 <section className="card p-6 lg:col-span-2">
                     <h2 className="font-semibold">{t("profile")}</h2>
+                    <div className="mt-4 border-b border-border pb-4">
+                        <p className="text-xs font-medium text-muted-foreground">{t("plan")}</p>
+                        <p className="mb-3 font-medium">{tp(`${company.plan}.name`)}</p>
+                        <PlanSelect companyId={company.id} override={company.planOverride} />
+                    </div>
                     <dl className="mt-4 space-y-3 text-sm">
                         <div>
                             <dt className="text-xs font-medium text-muted-foreground">{tc("country")}</dt>

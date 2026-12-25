@@ -40,6 +40,11 @@ export default function AdvisorPage() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ messages: history, locale }),
             })
+            if (res.status === 429) {
+                const data = await res.json().catch(() => null)
+                setAnswer(tw("limitReached", { limit: data?.limit ?? 30 }))
+                return
+            }
             if (!res.ok) throw new Error(`HTTP ${res.status}`)
             await readTextStream(res, setAnswer)
         } catch {

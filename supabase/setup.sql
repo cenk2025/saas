@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS companies (
     name TEXT NOT NULL,
     country TEXT,
     profile JSONB NOT NULL DEFAULT '{}'::jsonb,
+    plan_override TEXT,
     stripe_customer_id TEXT UNIQUE,
     stripe_subscription_id TEXT UNIQUE,
     stripe_price_id TEXT,
@@ -59,7 +60,16 @@ CREATE TABLE IF NOT EXISTS ai_documents (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS ai_usage (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id UUID NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+    kind TEXT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 CREATE INDEX IF NOT EXISTS idx_users_company_id ON users(company_id);
+CREATE INDEX IF NOT EXISTS idx_ai_usage_company_kind_created ON ai_usage(company_id, kind, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_reports_company_created ON diagnostic_reports(company_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_ai_documents_company_created ON ai_documents(company_id, created_at DESC);
 
@@ -83,3 +93,4 @@ ALTER TABLE companies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE diagnostic_reports ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ai_documents ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ai_usage ENABLE ROW LEVEL SECURITY;

@@ -107,7 +107,12 @@ export default function RegisterPage() {
                 </div>
                 <label className="flex items-start gap-3 text-sm text-muted-foreground">
                     <input type="checkbox" name="acceptTerms" checked={formData.acceptTerms} onChange={handleChange} className="mt-0.5 h-4 w-4 accent-primary" />
-                    {t("acceptTerms")}
+                    <span>
+                        {t.rich("acceptTerms", {
+                            terms: (chunks) => <Link href="/terms" target="_blank" className="font-medium text-primary underline underline-offset-2">{chunks}</Link>,
+                            privacy: (chunks) => <Link href="/privacy" target="_blank" className="font-medium text-primary underline underline-offset-2">{chunks}</Link>,
+                        })}
+                    </span>
                 </label>
                 {error && <FormMessage tone="error">{error}</FormMessage>}
                 <button type="submit" disabled={loading} className="btn-primary w-full py-3">
