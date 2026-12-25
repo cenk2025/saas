@@ -3,7 +3,7 @@ import { routing } from '@/src/i18n/navigation'
 import { localeLanguages, siteConfig } from '@/lib/seo'
 
 // Login and registration are noindex; the public health check is a landing page in its own right.
-const PUBLIC_PATHS = ['', '/test']
+const PUBLIC_PATHS = ['', '/test', '/privacy', '/terms']
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return PUBLIC_PATHS.flatMap((path) =>

@@ -9,6 +9,7 @@ import { EmailComposer, Recipient } from "./EmailComposer"
 
 export function CompanyTable({ companies }: { companies: AdminCompany[] }) {
     const t = useTranslations("Admin")
+    const tp = useTranslations("Plans")
     const format = useFormatter()
     const [query, setQuery] = useState("")
     const [selected, setSelected] = useState<Set<string>>(new Set())
@@ -81,6 +82,7 @@ export function CompanyTable({ companies }: { companies: AdminCompany[] }) {
                                         </td>
                                         <td className="px-4 py-3">
                                             <Link href={`/admin/companies/${c.id}`} className="font-semibold hover:text-primary">{c.name}</Link>
+                                            {c.plan !== "free" && <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground">{tp(`${c.plan}.name`)}</span>}
                                             <p className="text-xs text-muted-foreground">
                                                 {[c.profile.industry, c.profile.location || c.country].filter(Boolean).join(" · ") || "–"}
                                             </p>

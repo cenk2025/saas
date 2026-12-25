@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { getTranslations } from "next-intl/server"
 import { baseSystemPrompt } from "@/lib/ai/tool-prompts"
 import { ChatMessage, getAI, languageName, streamCompletion, streamText } from "@/lib/ai/client"
+import { consumeQuota } from "@/lib/usage"
 import { companyContext, getWorkspace, supabaseAdmin } from "@/lib/workspace"
 import { routing } from "@/src/i18n/navigation"
 
@@ -53,6 +54,10 @@ Recommendations: ${(report.recommendations ?? []).join("; ")}`
         const t = await getTranslations({ locale, namespace: "Workspace" })
         return streamText(t("demoChat"))
     }
+
+    if (!workspace.company) return NextResponse.json({ error: "No company" }, { status: 400 })
+    const limited = await consumeQuota(workspace.user, workspace.company, "chat")
+    if (limited) return limited
 
     const system = `${baseSystemPrompt(languageName(locale), companyContext(workspace.company))}
 

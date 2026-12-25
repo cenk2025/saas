@@ -22,7 +22,7 @@ export function BillingForm({ currentId }: { currentId: string }) {
             })
             const data = await res.json()
             if (data.url) {
-                window.location.href = data.url
+                window.location.assign(data.url)
                 return
             }
             throw new Error()

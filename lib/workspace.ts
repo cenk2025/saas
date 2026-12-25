@@ -17,6 +17,9 @@ export interface WorkspaceCompany {
     name: string
     country?: string | null
     profile?: CompanyProfile | null
+    plan_override?: string | null
+    stripe_price_id?: string | null
+    stripe_current_period_end?: string | null
 }
 
 export interface WorkspaceUser {

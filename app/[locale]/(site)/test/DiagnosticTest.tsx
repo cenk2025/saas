@@ -13,6 +13,7 @@ const initialAnswers = () =>
 // Signed-in users get a saved report (/results/[id]); visitors see the result here without saving.
 export function DiagnosticTest({ signedIn }: { signedIn: boolean }) {
     const t = useTranslations("Diagnostic")
+    const tw = useTranslations("Workspace")
     const locale = useLocale()
     const router = useRouter()
     const [answers, setAnswers] = useState<Record<string, string | number>>(initialAnswers)
@@ -44,7 +45,8 @@ export function DiagnosticTest({ signedIn }: { signedIn: boolean }) {
                 window.scrollTo({ top: 0, behavior: "smooth" })
                 return
             }
-            setError(res.status === 429 ? t("rateLimited") : t("failed"))
+            if (data?.error === "limit") setError(tw("limitReached", { limit: data.limit }))
+            else setError(res.status === 429 ? t("rateLimited") : t("failed"))
             setLoading(false)
         } catch {
             setError(t("failed"))

@@ -79,7 +79,7 @@
         "faq2q": "Which languages are supported?",
         "faq2a": "The whole service and every AI result is available in Finnish, Swedish and English.",
         "faq3q": "Is our data used to train AI models?",
-        "faq3a": "No. We use the AI provider through its business API, where submitted data is not used for model training by default.",
+        "faq3a": "No. We do not use your data to train AI models. AI requests are processed by an external AI service to produce the answer; the providers we use are listed in the privacy policy.",
         "faq4q": "Can the AI make mistakes?",
         "faq4a": "Yes. That's why results are drafts for you to review, and assumptions are clearly marked. Legal and funding tools remind you to verify the details.",
         "ctaTitle": "Give your team an AI co-worker today",
@@ -98,7 +98,7 @@
             "features": [
                 "Business health check",
                 "20 AI tool runs / month",
-                "AI advisor",
+                "AI advisor, 30 messages / month",
                 "1 user"
             ]
         },
@@ -147,11 +147,14 @@
         "ecosystem": "VOON IQ services",
         "contact": "Contact",
         "location": "Jyväskylä, Finland",
-        "rights": "All rights reserved."
+        "rights": "All rights reserved.",
+        "privacy": "Privacy policy",
+        "terms": "Terms of service"
     },
     "Cookies": {
         "text": "We only use cookies that are necessary for signing in and remembering your language. No tracking or advertising cookies.",
-        "ok": "OK"
+        "ok": "OK",
+        "more": "Read more"
     },
     "Auth": {
         "loginTitle": "Welcome back",
@@ -174,7 +177,7 @@
         "country": "Country",
         "selectCountry": "Select country",
         "confirmPassword": "Confirm password",
-        "acceptTerms": "I accept the terms of service and privacy policy",
+        "acceptTerms": "I accept the <terms>terms of service</terms> and the <privacy>privacy policy</privacy>",
         "createWorkspace": "Create workspace",
         "haveAccount": "Already have an account?",
         "passwordMismatch": "Passwords do not match.",
@@ -240,7 +243,8 @@
         "open": "Open",
         "privacyHint": "Don't paste sensitive personal data (e.g. health information or personal identity codes).",
         "aiDisclaimer": "AI can make mistakes. Review the result before using it.",
-        "noCompany": "Your user is not linked to a company yet. Please contact your administrator."
+        "noCompany": "Your user is not linked to a company yet. Please contact your administrator.",
+        "limitReached": "The free tier's monthly quota ({limit}) is used up. It renews at the start of the month."
     },
     "Tools": {
         "title": "AI tools",
@@ -454,7 +458,8 @@
                     "placeholder": "e.g. CVs, names, contact details"
                 }
             }
-        }
+        },
+        "usage": "Used this month: {used} / {limit} tool runs"
     },
     "Dashboard": {
         "greeting": "Hello, {name}",
@@ -750,6 +755,38 @@
         "emailPerson": "Email",
         "notProvided": "–",
         "score": "Latest score",
-        "noUsers": "No users."
+        "noUsers": "No users.",
+        "plan": "Plan",
+        "planOverride": "Set plan manually (pilots)",
+        "planDefault": "Not set (Stripe / Free)",
+        "planHint": "A manually set plan removes the free-tier limits and gives the plan's number of users.",
+        "planFailed": "Saving failed. Has the database update been run?"
+    },
+    "Emails": {
+        "inviteSubject": "{inviter} invited you to Voon Business",
+        "inviteTitle": "Welcome to Voon Business",
+        "inviteText": "{inviter} invited you to the AI workspace of {company}. Choose a password with the button below to get started. The link is valid for a limited time.",
+        "inviteButton": "Accept the invitation",
+        "resetSubject": "Password reset – Voon Business",
+        "resetTitle": "Reset your password",
+        "resetText": "We received a request to reset your account's password. Choose a new password with the button below. The link is valid for a limited time. If you didn't ask for this, you can ignore this email.",
+        "resetButton": "Choose a new password"
+    },
+    "Team": {
+        "title": "Team",
+        "subtitle": "Invite your colleagues to the same workspace. They see the company profile, reports and library.",
+        "seats": "{count} / {seats} users",
+        "you": "you",
+        "pending": "invitation sent",
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "invite": "Invite",
+        "invited": "Invitation sent to {email}.",
+        "seatsReached": "Your plan allows {seats} user(s). Get more users with the Business plan – contact info@voon.fi.",
+        "exists": "An account with this email already exists.",
+        "failed": "Sending the invitation failed. Please try again.",
+        "remove": "Remove from team",
+        "removeConfirm": "Remove {name} from the team? Their account will be deleted."
     }
 }

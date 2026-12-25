@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server"
 import { getTool } from "@/lib/ai/tool-catalog"
 import { TOOL_PROMPTS, baseSystemPrompt, formatToolInput } from "@/lib/ai/tool-prompts"
 import { getAI, languageName, streamCompletion, streamText } from "@/lib/ai/client"
+import { consumeQuota } from "@/lib/usage"
 import { companyContext, getWorkspace } from "@/lib/workspace"
 import { routing } from "@/src/i18n/navigation"
 
@@ -42,6 +43,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         const t = await getTranslations({ locale, namespace: "Workspace" })
         return streamText(`${t("demoNotice")}\n\n${formatToolInput(values)}`)
     }
+
+    if (!workspace.company) return NextResponse.json({ error: "No company" }, { status: 400 })
+    const limited = await consumeQuota(workspace.user, workspace.company, "tool")
+    if (limited) return limited
 
     try {
         return await streamCompletion(ai, [

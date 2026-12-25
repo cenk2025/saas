@@ -79,7 +79,7 @@
         "faq2q": "Vilka språk stöds?",
         "faq2a": "Hela tjänsten och alla AI-resultat finns på finska, svenska och engelska.",
         "faq3q": "Används vår data för att träna AI-modeller?",
-        "faq3a": "Nej. Vi använder AI-leverantören via dess företags-API, där inskickad data som standard inte används för att träna modeller.",
+        "faq3a": "Nej. Vi använder inte dina uppgifter för att träna AI-modeller. AI-förfrågningarna behandlas av en extern AI-tjänst för att ta fram svaret; våra tjänsteleverantörer listas i dataskyddsbeskrivningen.",
         "faq4q": "Kan AI:n göra fel?",
         "faq4a": "Ja. Därför är resultaten utkast som ni själva granskar, och antaganden är tydligt markerade. Avtals- och finansieringsverktygen påminner er om att kontrollera detaljerna.",
         "ctaTitle": "Ge ert team en AI-kollega redan i dag",
@@ -97,8 +97,8 @@
             "description": "Prova arbetsytan med ert eget företag.",
             "features": [
                 "Hälsotest för företaget",
-                "20 AI-körningar / mån",
-                "AI-rådgivare",
+                "20 körningar av AI-verktyg / mån",
+                "AI-rådgivare, 30 meddelanden / mån",
                 "1 användare"
             ]
         },
@@ -147,11 +147,14 @@
         "ecosystem": "VOON IQ-tjänster",
         "contact": "Kontakt",
         "location": "Jyväskylä, Finland",
-        "rights": "Alla rättigheter förbehållna."
+        "rights": "Alla rättigheter förbehållna.",
+        "privacy": "Dataskyddsbeskrivning",
+        "terms": "Användarvillkor"
     },
     "Cookies": {
         "text": "Vi använder endast kakor som behövs för inloggning och för att komma ihåg ditt språk. Inga spårnings- eller reklamkakor.",
-        "ok": "OK"
+        "ok": "OK",
+        "more": "Läs mer"
     },
     "Auth": {
         "loginTitle": "Välkommen tillbaka",
@@ -174,7 +177,7 @@
         "country": "Land",
         "selectCountry": "Välj land",
         "confirmPassword": "Bekräfta lösenord",
-        "acceptTerms": "Jag godkänner användarvillkoren och dataskyddsbeskrivningen",
+        "acceptTerms": "Jag godkänner <terms>användarvillkoren</terms> och <privacy>dataskyddsbeskrivningen</privacy>",
         "createWorkspace": "Skapa arbetsyta",
         "haveAccount": "Har du redan ett konto?",
         "passwordMismatch": "Lösenorden matchar inte.",
@@ -240,7 +243,8 @@
         "open": "Öppna",
         "privacyHint": "Klistra inte in känsliga personuppgifter (t.ex. hälsouppgifter eller personbeteckningar).",
         "aiDisclaimer": "AI kan göra fel. Granska resultatet innan du använder det.",
-        "noCompany": "Din användare är ännu inte kopplad till ett företag. Kontakta din administratör."
+        "noCompany": "Din användare är ännu inte kopplad till ett företag. Kontakta din administratör.",
+        "limitReached": "Gratisnivåns månadskvot ({limit}) är förbrukad. Kvoten förnyas i början av månaden."
     },
     "Tools": {
         "title": "AI-verktyg",
@@ -454,7 +458,8 @@
                     "placeholder": "t.ex. CV:n, namn, kontaktuppgifter"
                 }
             }
-        }
+        },
+        "usage": "Använt denna månad: {used} / {limit} verktygskörningar"
     },
     "Dashboard": {
         "greeting": "Hej, {name}",
@@ -750,6 +755,38 @@
         "emailPerson": "E-post",
         "notProvided": "–",
         "score": "Senaste poäng",
-        "noUsers": "Inga användare."
+        "noUsers": "Inga användare.",
+        "plan": "Paket",
+        "planOverride": "Sätt paket manuellt (piloter)",
+        "planDefault": "Inte satt (Stripe / Free)",
+        "planHint": "Ett manuellt satt paket tar bort gratisnivåns gränser och ger paketets antal användare.",
+        "planFailed": "Det gick inte att spara. Har databasuppdateringen körts?"
+    },
+    "Emails": {
+        "inviteSubject": "{inviter} har bjudit in dig till Voon Business",
+        "inviteTitle": "Välkommen till Voon Business",
+        "inviteText": "{inviter} har bjudit in dig till AI-arbetsytan för {company}. Välj ett lösenord med knappen nedan för att komma igång. Länken gäller en begränsad tid.",
+        "inviteButton": "Ta emot inbjudan",
+        "resetSubject": "Byte av lösenord – Voon Business",
+        "resetTitle": "Byt lösenord",
+        "resetText": "Vi fick en begäran om att byta lösenordet för ditt konto. Välj ett nytt lösenord med knappen nedan. Länken gäller en begränsad tid. Om du inte begärde bytet kan du bortse från detta meddelande.",
+        "resetButton": "Välj nytt lösenord"
+    },
+    "Team": {
+        "title": "Team",
+        "subtitle": "Bjud in dina kollegor till samma arbetsyta. De ser företagets profil, rapporter och bibliotek.",
+        "seats": "{count} / {seats} användare",
+        "you": "du",
+        "pending": "inbjudan skickad",
+        "name": "Namn",
+        "email": "E-post",
+        "role": "Roll",
+        "invite": "Bjud in",
+        "invited": "Inbjudan skickad till {email}.",
+        "seatsReached": "Ditt paket tillåter {seats} användare. Fler användare får du med Business-paketet – kontakta info@voon.fi.",
+        "exists": "Det finns redan ett konto med den här e-postadressen.",
+        "failed": "Inbjudan kunde inte skickas. Försök igen.",
+        "remove": "Ta bort från teamet",
+        "removeConfirm": "Ta bort {name} från teamet? Kontot raderas."
     }
 }
